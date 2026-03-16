@@ -1,8 +1,6 @@
 import React, { ChangeEventHandler, KeyboardEventHandler, useEffect, useRef } from 'react';
 import { Input, config } from 'folds';
 
-import { useDebounce } from '../../hooks/useDebounce';
-
 export function ServerPicker({
   server,
   onServerChange,
@@ -19,11 +17,9 @@ export function ServerPicker({
     }
   }, [server]);
 
-  const debounceServerSelect = useDebounce(onServerChange, { wait: 700 });
-
   const handleServerChange: ChangeEventHandler<HTMLInputElement> = (evt) => {
     const inputServer = evt.target.value.trim();
-    if (inputServer) debounceServerSelect(inputServer);
+    if (inputServer) onServerChange(inputServer);
   };
 
   const handleKeyDown: KeyboardEventHandler<HTMLInputElement> = (evt) => {
