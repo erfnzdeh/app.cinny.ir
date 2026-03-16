@@ -30,6 +30,23 @@ import { AuthFlowsLoader } from '../../components/AuthFlowsLoader';
 import { AuthFlowsProvider } from '../../hooks/useAuthFlows';
 import { AuthServerProvider } from '../../hooks/useAuthServer';
 import { tryDecodeURIComponent } from '../../utils/dom';
+import './auth-font.css';
+
+const normalizeServerInput = (value: string): string => {
+  const input = value.trim();
+  if (!input) return '';
+
+  if (/^https?:\/\//i.test(input)) {
+    try {
+      const url = new URL(input);
+      return url.port ? `${url.hostname}:${url.port}` : url.hostname;
+    } catch {
+      return input.replace(/^https?:\/\//i, '').split('/')[0];
+    }
+  }
+
+  return input.split('/')[0];
+};
 
 const currentAuthPath = (pathname: string): string => {
   if (matchPath(LOGIN_PATH, pathname)) {
@@ -74,6 +91,7 @@ export function AuthLayout() {
 
   const defaultServer = clientDefaultServer(clientConfig);
   let server: string = urlEncodedServer ? tryDecodeURIComponent(urlEncodedServer) : defaultServer;
+  server = normalizeServerInput(server);
 
   if (!clientAllowedServer(clientConfig, server)) {
     server = defaultServer;
@@ -107,13 +125,16 @@ export function AuthLayout() {
 
   const selectServer = useCallback(
     (newServer: string) => {
-      if (newServer === server) {
+      const normalizedServer = normalizeServerInput(newServer);
+      if (!normalizedServer) return;
+
+      if (normalizedServer === server) {
         if (discoveryState.status === AsyncStatus.Loading) return;
         discoverServer(server);
         return;
       }
       navigate(
-        generatePath(currentAuthPath(location.pathname), { server: encodeURIComponent(newServer) })
+        generatePath(currentAuthPath(location.pathname), { server: encodeURIComponent(normalizedServer) })
       );
     },
     [navigate, location, discoveryState, server, discoverServer]
@@ -134,35 +155,45 @@ export function AuthLayout() {
         <Box direction="Column" className={css.AuthCard}>
           <Header className={css.AuthHeader} size="600" variant="Surface">
             <Box grow="Yes" direction="Row" gap="300" alignItems="Center">
-              <img className={css.AuthLogo} src={CinnySVG} alt="Cinny Logo" />
-              <Text size="H3">Cinny</Text>
+              <img className={css.AuthLogo} src={CinnySVG} alt="لوگوی سینی" />
+              <Text size="H3">سینی</Text>
             </Box>
           </Header>
           <Box className={css.AuthCardContent} direction="Column">
             <Box direction="Column" gap="100">
+              <Text
+                size="T200"
+                priority="300"
+                style={{ marginBottom: '12px', textAlign: 'justify', textJustify: 'inter-word' }}
+              >
+                ماتریکس مثل ایمیل کار می‌کند: هر کاربر روی یک هوم‌سرور حساب دارد، اما همه
+                کاربرانِ سرورهای مختلف می‌توانند با هم ارتباط بگیرند. برخلاف تلگرام که همه روی یک
+                سرویس مرکزی هستند، در ماتریکس شما باید هوم‌سرور خودتان را داشته باشید. این وب‌سایت
+                فقط یک کلاینت وب است (یعنی رابط ورود و گفتگو) و خودش هوم‌سرور نیست. برای ورود،
+                آدرس هوم‌سرور خودتان را در کادر زیر وارد کنید. اگر آدرس هوم‌سرور را نمی‌دانید، از
+                مدیر سرورتان بپرسید.
+              </Text>
               <Text as="label" size="L400" priority="300">
-                Homeserver
+                هوم‌سرور
               </Text>
               <ServerPicker
                 server={server}
-                serverList={clientConfig.homeserverList ?? []}
-                allowCustomServer={clientConfig.allowCustomHomeservers}
                 onServerChange={selectServer}
               />
             </Box>
             {discoveryState.status === AsyncStatus.Loading && (
-              <AuthLayoutLoading message="Looking for homeserver..." />
+              <AuthLayoutLoading message="در حال پیدا کردن هوم‌سرور..." />
             )}
             {discoveryState.status === AsyncStatus.Error && (
-              <AuthLayoutError message="Failed to find homeserver." />
+              <AuthLayoutError message="پیدا کردن هوم‌سرور ناموفق بود." />
             )}
             {autoDiscoveryError?.action === AutoDiscoveryAction.FAIL_PROMPT && (
               <AuthLayoutError
-                message={`Failed to connect. Homeserver configuration found with ${autoDiscoveryError.host} appears unusable.`}
+                message={`اتصال ناموفق بود. تنظیمات هوم‌سرور پیدا شده برای ${autoDiscoveryError.host} قابل استفاده نیست.`}
               />
             )}
             {autoDiscoveryError?.action === AutoDiscoveryAction.FAIL_ERROR && (
-              <AuthLayoutError message="Failed to connect. Homeserver configuration base_url appears invalid." />
+              <AuthLayoutError message="اتصال ناموفق بود. مقدار base_url در تنظیمات هوم‌سرور معتبر نیست." />
             )}
             {discoveryState.status === AsyncStatus.Success && autoDiscoveryInfo && (
               <AuthServerProvider value={discoveryState.data.serverName}>
@@ -171,21 +202,21 @@ export function AuthLayout() {
                     baseUrl={autoDiscoveryInfo['m.homeserver'].base_url}
                     fallback={() => (
                       <AuthLayoutLoading
-                        message={`Connecting to ${autoDiscoveryInfo['m.homeserver'].base_url}`}
+                        message={`در حال اتصال به ${autoDiscoveryInfo['m.homeserver'].base_url}`}
                       />
                     )}
                     error={() => (
-                      <AuthLayoutError message="Failed to connect. Either homeserver is unavailable at this moment or does not exist." />
+                      <AuthLayoutError message="اتصال ناموفق بود. هوم‌سرور در حال حاضر در دسترس نیست یا وجود ندارد." />
                     )}
                   >
                     {(specVersions) => (
                       <SpecVersionsProvider value={specVersions}>
                         <AuthFlowsLoader
                           fallback={() => (
-                            <AuthLayoutLoading message="Loading authentication flow..." />
+                            <AuthLayoutLoading message="در حال بارگذاری روش‌های احراز هویت..." />
                           )}
                           error={() => (
-                            <AuthLayoutError message="Failed to get authentication flow information." />
+                            <AuthLayoutError message="دریافت اطلاعات روش‌های احراز هویت ناموفق بود." />
                           )}
                         >
                           {(authFlows) => (

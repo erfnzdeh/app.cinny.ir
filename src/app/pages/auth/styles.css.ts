@@ -1,14 +1,27 @@
-import { style } from '@vanilla-extract/css';
+import { globalStyle, style } from '@vanilla-extract/css';
 import { DefaultReset, color, config, toRem } from 'folds';
 
 export const AuthLayout = style({
   minHeight: '100%',
   backgroundColor: color.Background.Container,
   color: color.Background.OnContainer,
+  direction: 'rtl',
+  textAlign: 'right',
+  fontFamily: `'VazirmatnAuth', var(--font-emoji), sans-serif`,
   padding: config.space.S400,
   paddingRight: config.space.S200,
   paddingBottom: 0,
   position: 'relative',
+});
+
+globalStyle(`${AuthLayout} input`, {
+  direction: 'ltr',
+  textAlign: 'left',
+});
+
+globalStyle(`${AuthLayout} textarea`, {
+  direction: 'ltr',
+  textAlign: 'left',
 });
 
 export const AuthCard = style({

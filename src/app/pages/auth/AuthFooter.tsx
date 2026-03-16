@@ -6,7 +6,7 @@ export function AuthFooter() {
   return (
     <Box className={css.AuthFooter} justifyContent="Center" gap="400" wrap="Wrap">
       <Text as="a" size="T300" href="https://cinny.in" target="_blank" rel="noreferrer">
-        About
+        درباره
       </Text>
       <Text
         as="a"
@@ -15,13 +15,13 @@ export function AuthFooter() {
         target="_blank"
         rel="noreferrer"
       >
-        v4.11.1
+        گیتهاب
       </Text>
       <Text as="a" size="T300" href="https://twitter.com/cinnyapp" target="_blank" rel="noreferrer">
-        Twitter
+        توییتر
       </Text>
       <Text as="a" size="T300" href="https://matrix.org" target="_blank" rel="noreferrer">
-        Powered by Matrix
+        قدرت گرفته از ماتریکس
       </Text>
     </Box>
   );

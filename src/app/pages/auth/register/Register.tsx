@@ -36,21 +36,21 @@ export function Register() {
   return (
     <Box direction="Column" gap="500">
       <Text size="H2" priority="400">
-        Register
+        ثبت‌نام
       </Text>
       {registerFlows.status === RegisterFlowStatus.RegistrationDisabled && !sso && (
         <Text style={{ color: color.Critical.Main }} size="T300">
-          Registration has been disabled on this homeserver.
+          ثبت‌نام در این هوم‌سرور غیرفعال شده است.
         </Text>
       )}
       {registerFlows.status === RegisterFlowStatus.RateLimited && !sso && (
         <Text style={{ color: color.Critical.Main }} size="T300">
-          You have been rate-limited! Please try after some time.
+          درخواست شما محدود شده است. لطفا کمی بعد دوباره تلاش کنید.
         </Text>
       )}
       {registerFlows.status === RegisterFlowStatus.InvalidRequest && !sso && (
         <Text style={{ color: color.Critical.Main }} size="T300">
-          Invalid Request! Failed to get any registration options.
+          درخواست نامعتبر است. گزینه‌ای برای ثبت‌نام دریافت نشد.
         </Text>
       )}
       {registerFlows.status === RegisterFlowStatus.FlowRequired && (
@@ -62,7 +62,7 @@ export function Register() {
             {(supportedFlows) =>
               supportedFlows.length === 0 ? (
                 <Text style={{ color: color.Critical.Main }} size="T300">
-                  This application does not support registration on this homeserver.
+                  این برنامه ثبت‌نام در این هوم‌سرور را پشتیبانی نمی‌کند.
                 </Text>
               ) : (
                 <PasswordRegisterForm
@@ -91,7 +91,7 @@ export function Register() {
         </>
       )}
       <Text align="Center">
-        Already have an account? <Link to={getLoginPath(server)}>Login</Link>
+        از قبل حساب دارید؟ <Link to={getLoginPath(server)}>ورود</Link>
       </Text>
     </Box>
   );
