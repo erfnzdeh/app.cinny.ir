@@ -10,6 +10,8 @@ export type ClientConfig = {
   homeserverList?: string[];
   allowCustomHomeservers?: boolean;
 
+  authNotice?: string;
+
   featuredCommunities?: {
     openAsDefault?: boolean;
     spaces?: string[];

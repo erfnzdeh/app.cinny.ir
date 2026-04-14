@@ -161,18 +161,15 @@ export function AuthLayout() {
           </Header>
           <Box className={css.AuthCardContent} direction="Column">
             <Box direction="Column" gap="100">
-              <Text
-                size="T200"
-                priority="300"
-                style={{ marginBottom: '12px', textAlign: 'justify', textJustify: 'inter-word' }}
-              >
-                ماتریکس مثل ایمیل کار می‌کند: هر کاربر روی یک هوم‌سرور حساب دارد، اما همه
-                کاربرانِ سرورهای مختلف می‌توانند با هم ارتباط بگیرند. برخلاف تلگرام که همه روی یک
-                سرویس مرکزی هستند، در ماتریکس شما باید هوم‌سرور خودتان را داشته باشید. این وب‌سایت
-                فقط یک کلاینت وب است (یعنی رابط ورود و گفتگو) و خودش هوم‌سرور نیست. برای ورود،
-                آدرس هوم‌سرور خودتان را در کادر زیر وارد کنید. اگر آدرس هوم‌سرور را نمی‌دانید، از
-                مدیر سرورتان بپرسید.
-              </Text>
+              {clientConfig.authNotice && (
+                <Text
+                  size="T200"
+                  priority="300"
+                  style={{ marginBottom: '12px', textAlign: 'justify', textJustify: 'inter-word' }}
+                >
+                  {clientConfig.authNotice}
+                </Text>
+              )}
               <Text as="label" size="L400" priority="300">
                 هوم‌سرور
               </Text>
