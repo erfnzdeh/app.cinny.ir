@@ -1,111 +1,102 @@
-# Cinny
-<p>
-    <a href="https://github.com/ajbura/cinny/releases">
-        <img alt="GitHub release downloads" src="https://img.shields.io/github/downloads/ajbura/cinny/total?logo=github&style=social"></a>
-    <a href="https://hub.docker.com/r/ajbura/cinny">
-        <img alt="DockerHub downloads" src="https://img.shields.io/docker/pulls/ajbura/cinny?logo=docker&style=social"></a>
-    <a href="https://fosstodon.org/@cinnyapp">
-        <img alt="Follow on Mastodon" src="https://img.shields.io/mastodon/follow/106845779685925461?domain=https%3A%2F%2Ffosstodon.org&logo=mastodon&style=social"></a>
-    <a href="https://twitter.com/intent/follow?screen_name=cinnyapp">
-        <img alt="Follow on Twitter" src="https://img.shields.io/twitter/follow/cinnyapp?logo=twitter&style=social"></a>
-    <a href="https://cinny.in/#sponsor">
-        <img alt="Sponsor Cinny" src="https://img.shields.io/opencollective/all/cinny?logo=opencollective&style=social"></a>
-</p>
+# app.cinny.ir
 
-A Matrix client focusing primarily on simple, elegant and secure interface. The main goal is to have an instant messaging application that is easy on people and has a modern touch.
-- [Roadmap](https://github.com/orgs/cinnyapp/projects/1)
-- [Contributing](./CONTRIBUTING.md)
+A resilience-focused Persian fork of the [Cinny](https://cinny.in) Matrix client, forked from [cinnyapp/cinny](https://github.com/cinnyapp/cinny).
 
-<img align="center" src="https://raw.githubusercontent.com/cinnyapp/cinny-site/main/assets/preview2-light.png" height="380">
+Deployed in Iran at [app.cinny.ir](https://app.cinny.ir) so that Iranian users can sign in to a Matrix homeserver and chat even when international internet connectivity is severed. The companion landing page at [cinny.ir](https://cinny.ir) lives in the parent repository and helps non-technical users discover this client.
 
-## Getting started
-The web app is available at [app.cinny.in](https://app.cinny.in/) and gets updated on each new release. The `dev` branch is continuously deployed at [dev.cinny.in](https://dev.cinny.in) but keep in mind that it could have things broken.
+## Why this exists
 
-You can also download our desktop app from the [cinny-desktop repository](https://github.com/cinnyapp/cinny-desktop).
+Iran's government routinely imposes full internet blackouts to suppress protests and control information flow. The [2026 Internet blackout](https://en.wikipedia.org/wiki/2026_Internet_blackout_in_Iran), beginning January 8, cut the country to as low as 1% of normal connectivity for weeks, costing the economy $35.7 million per day and leaving tens of millions without access to communication tools.
 
-## Self-hosting
-To host Cinny on your own, simply download the tarball from [GitHub releases](https://github.com/cinnyapp/cinny/releases/latest), and serve the files from `dist/` using your preferred webserver. Alternatively, you can just pull the docker image from [DockerHub](https://hub.docker.com/r/ajbura/cinny) or [GitHub Container Registry](https://github.com/cinnyapp/cinny/pkgs/container/cinny).
+During these shutdowns, websites and apps hosted outside Iran become completely unreachable, and people are forced to rely on state-owned messaging platforms that are controlled by the Islamic Republic and have no regard for user privacy. This has pushed more Iranians to seek out decentralized, self-hosted alternatives. Matrix in particular is gaining traction in Iran as people learn that no single government can shut it down or read their messages.
 
-* The default homeservers and explore pages are defined in [`config.json`](config.json).
+This fork exists to make Cinny usable for Iranian users without relying on any service hosted abroad. By serving the client from Iranian infrastructure, in Persian, with right-to-left layout and self-hosted fonts, the app stays reachable during blackouts and works correctly with the Persian script.
 
-* You need to set up redirects to serve the assests. Example configurations; [netlify](netlify.toml), [nginx](contrib/nginx/cinny.domain.tld.conf), [caddy](contrib/caddy/caddyfile).
-    * If you have trouble configuring redirects you can [enable hash routing](config.json#L35) — the url in the browser will have a `/#/` between the domain and open channel (ie. `app.cinny.in/#/home/` instead of `app.cinny.in/home/`) but you won't have to configure your webserver.
+## What changed from upstream
 
-* To deploy on subdirectory, you need to rebuild the app youself after updating the `base` path in [`build.config.ts`](build.config.ts).
-    * For example, if you want to deploy on `https://cinny.in/app`, then set `base: '/app'`.
+This fork tracks `cinnyapp/cinny`'s `dev` branch and applies a small set of patches on top. The goal is to keep the diff narrow so upstream changes can be pulled in regularly. See the [original repository](https://github.com/cinnyapp/cinny) for everything else.
 
-<details><summary><b>PGP Public Key to verify tarball</b></summary>
+### Cherry-picked from upstream
 
-```
------BEGIN PGP PUBLIC KEY BLOCK-----
+A couple of upstream PRs cover work we needed for Persian users but had not landed in `dev` yet. We cherry-picked them onto our branch instead of merging the PR branches, because both had been rebased onto a much newer upstream `dev` and a real merge would have pulled in dozens of unrelated upstream changes (chore commits, package-lock churn, even reverting our custom auth screen).
 
-mQGNBGJw/g0BDAC8qQeLqDMzYzfPyOmRlHVEoguVTo+eo1aVdQH2X7OELdjjBlyj
-6d6c1adv/uF2g83NNMoQY7GEeHjRnXE4m8kYSaarb840pxrYUagDc0dAbJOGaCBY
-FKTo7U1Kvg0vdiaRuus0pvc1NVdXSxRNQbFXBSwduD+zn66TI3HfcEHNN62FG1cE
-K1jWDwLAU0P3kKmj8+CAc3h9ZklPu0k/+t5bf/LJkvdBJAUzGZpehbPL5f3u3BZ0
-leZLIrR8uV7PiV5jKFahxlKR5KQHld8qQm+qVhYbUzpuMBGmh419I6UvTzxuRcvU
-Frn9ttCEzV55Y+so4X2e4ZnB+5gOnNw+ecifGVdj/+UyWnqvqqDvLrEjjK890nLb
-Pil4siecNMEpiwAN6WSmKpWaCwQAHEGDVeZCc/kT0iYfj5FBcsTVqWiO6eaxkUlm
-jnulqWqRrlB8CJQQvih/g//uSEBdzIibo+ro+3Jpe120U/XVUH62i9HoRQEm6ADG
-4zS5hIq4xyA8fL8AEQEAAbQdQ2lubnlBcHAgPGNpbm55YXBwQGdtYWlsLmNvbT6J
-AdQEEwEIAD4CGwMFCwkIBwIGFQoJCAsCBBYCAwECHgECF4AWIQSRri2MHidaaZv+
-vvuUMwx6UK/M8wUCZqEDwAUJFvwIswAKCRCUMwx6UK/M877qC/4lxXOQIoWnLLkK
-YiRCTkGsH6NdxgeYr6wpXT4xuQ45ZxCytwHpOGQmO/5up5961TxWW8D1frRIJHjj
-AZGoRCL3EKEuY8nt3D99fpf3DvZrs1uoVAhiyn737hRlZAg+QsJheeGCmdSJ0hX5
-Yud8SE+9zxLS1+CEjMrsUd/RGre/phme+wNXfaHfREAC9ewolgVChPIbMxG2f+vs
-K8Xv52BFng7ta9fgsl1XuOjpuaSbQv6g+4ONk/lxKF0SmnhEGM3dmIYPONxW47Yf
-atnIjRra/YhPTNwrNBGMmG4IFKaOsMbjW/eakjWTWOVKKJNBMoDdRcYYWIMCpLy8
-AQUrMtQEsHSnqCwrw818S5A6rrhcfVGk36RGm0nOy6LS5g5jmqaYsvbCcBGY9B2c
-SUAVNm17oo7TtEajk8hcSXoZod1t++pyjcVKEmSn3nFK7v5m3V+cPhNTxZMK459P
-3x1Ucqj/kTqrxKw6s2Uknuk0ajmw0ljV+BQwgL6maguo9BKgCNW5AY0EYnD+DQEM
-ANOu/d6ZMF8bW+Df9RDCUQKytbaZfa+ZbIHBus7whCD/SQMOhPKntv3HX7SmMCs+
-5i27kJMu4YN623JCS7hdCoXVO1R5kXCEcneW/rPBMDutaM472YvIWMIqK9Wwl5+0
-Piu2N+uTkKhe9uS2u7eN+Khef3d7xfjGRxoppM+xI9dZO+jhYiy8LuC0oBohTjJq
-QPqfGDpowBwRkkOsGz/XVcesJ1Pzg4bKivTS9kZjZSyT9RRSY8As0sVUN57AwYul
-s1+eh00n/tVpi2Jj9pCm7S0csSXvXj8v2OTdK1jt4YjpzR0/rwh4+/xlOjDjZEqH
-vMPhpzpbgnwkxZ3X8BFne9dJ3maC5zQ3LAeCP5m1W0hXzagYhfyjo74slJgD1O8c
-LDf2Oxc5MyM8Y/UK497zfqSPfgT3NhQmhHzk83DjXw3I6Z3A3U+Jp61w0eBRI1nx
-H1UIG+gldcAKUTcfwL0lghoT3nmi9JAbvek0Smhz00Bbo8/dx8vwQRxDUxlt7Exx
-NwARAQABiQG8BBgBCAAmAhsMFiEEka4tjB4nWmmb/r77lDMMelCvzPMFAmahA9IF
-CRb8CMUACgkQlDMMelCvzPPQgQv/d5/z+fxgKqgfhQX+V49X4WgTVxZ/CzztDoJ1
-XAq1dzTNEy8AFguXIo6eVXPSpMxec7ZreN3+UPQBnCf3eR5YxWNYOYKmk0G4E8D2
-KGUJept7TSA42/8N2ov6tToXFg4CgzKZj0fYLwgutly7K8eiWmSU6ptaO8aEQBHB
-gTGIOO3h6vJMGVycmoeRnHjv4wV84YWSVFSoJ7cY0he4Z9UznJBbE/KHZjrkXsPo
-N+Gg5lDuOP5xjKzM5SogV9lhxBAhMWAg3URUF15yruZBiA8uV1FOK8sal/9C1G7V
-M6ygA6uOZqXlZtcdA94RoSsW2pZ9eLVPsxz2B3Zko7tu11MpNP/wYmfGTI3KxZBj
-n/eodvwjJSgHpGOFSmbNzvPJo3to5nNlp7wH1KxIMc6Uuu9hgfDfwkFZgV2bnFIa
-Q6gyF548Ub48z7Dz83+WwLgbX19ve4oZx+dqSdczP6ILHRQomtrzrkkP2LU52oI5
-mxFo+ioe/ABCufSmyqFye0psX3Sp
-=WtqZ
------END PGP PUBLIC KEY BLOCK-----
-```
-</details>
+- [PR #2839 — Add RTL support for Markdown](https://github.com/cinnyapp/cinny/pull/2839): commits `97ce7d1` (fix bidi direction for RTL paragraphs) and `07b0627` (fix RTL markers for markdown quotes and lists).
+- [PR #2841 — Add Vazirmatn font fallback for Arabic/Persian](https://github.com/cinnyapp/cinny/pull/2841): commit `c8f0874`.
+
+The remaining changes in the sections below are fork-local.
+
+### Auth flow (sign-in / register / reset-password)
+
+The auth screens are the only part of the app a brand-new user sees before they have an account, so the localization effort is concentrated there.
+
+- All auth UI text translated to Persian (`AuthLayout`, `AuthFooter`, `Login`, `Register`, `ResetPassword`, `PasswordLoginForm`, `PasswordRegisterForm`, `PasswordResetForm`, `TokenLogin`, `SSOLogin`, `OrDivider`).
+- The homeserver picker (`ServerPicker`) is simplified to a single input field with no dropdown of suggested servers, since the upstream server list is not useful for Iranian users and adds visual noise. The placeholder is `example.ir`.
+- The discovery debounce is removed so the homeserver lookup fires on every keystroke; this matters because Iranian connections are often slow and the debounce made it feel broken.
+- An optional `authNotice` prop is read from `config.json` and rendered above the server picker. It explains, in Persian, what Matrix is, that this site is only a client, and how to ask their homeserver admin for an address. This text is the single biggest piece of onboarding for users who have never heard of federation.
+- A custom `auth-font.css` declares a `VazirmatnAuth` `@font-face` so the auth screen uses Vazirmatn even before the main app stylesheet loads.
+
+### Right-to-left support
+
+Cinny does not have first-class RTL support upstream, so the fork patches the message layout and HTML renderer to make Persian and Arabic content readable. The HTML-parser and CustomHtml changes here are cherry-picked from upstream [PR #2839](https://github.com/cinnyapp/cinny/pull/2839) (still open at time of writing) rather than waiting for it to merge.
+
+- `message/layout/Base.tsx` and `layout.css.ts` flip the message header, sender name and timestamp for RTL paragraphs.
+- `react-custom-html-parser.tsx` detects RTL paragraphs in incoming messages and sets `dir="rtl"` on them, so quoted text, lists and inline code render in the correct direction without affecting LTR messages in the same room. (from [PR #2839](https://github.com/cinnyapp/cinny/pull/2839))
+- `CustomHtml.css.ts` adds RTL-aware styling for blockquote markers and ordered/unordered list markers (the bullet/number sits on the right for RTL paragraphs). (from [PR #2839](https://github.com/cinnyapp/cinny/pull/2839))
+- `room-card/style.css.ts` and `room-topic-viewer/style.css.ts` add `unicode-bidi` rules so room topics with mixed Persian/English content render predictably.
+- `RoomIntro.tsx` adjusts the room intro layout for RTL.
+
+### Typography
+
+The global Arabic/Persian font fallback in `src/index.css` is cherry-picked from upstream [PR #2841](https://github.com/cinnyapp/cinny/pull/2841). The auth-screen `VazirmatnAuth` setup is fork-local and predates that PR.
+
+- Self-hosted [Vazirmatn](https://github.com/rastikerdar/vazirmatn) added under `public/font/vazirmatn/` (Regular, Medium, Bold, plus the OFL license). Fonts are self-hosted rather than loaded from any CDN because external CDNs are unreachable during blackouts. (from [PR #2841](https://github.com/cinnyapp/cinny/pull/2841))
+- `src/index.css` registers Vazirmatn `@font-face` declarations scoped to the Arabic / Persian / Arabic Presentation Forms unicode ranges, so Latin text continues to use Inter and only Persian/Arabic glyphs fall back to Vazirmatn. This keeps the upstream typography intact for non-Persian content. (from [PR #2841](https://github.com/cinnyapp/cinny/pull/2841))
+- `--font-secondary` is updated to include `'Vazirmatn'` after `'InterVariable'` in both light and dark themes. (from [PR #2841](https://github.com/cinnyapp/cinny/pull/2841))
+
+### Configuration
+
+- `config.json` is trimmed: `homeserverList` is empty (no curated list is appropriate for Iranian users), `featuredCommunities` is empty, and a long Persian `authNotice` string is added to drive the onboarding text described above.
+- `useClientConfig.ts` exposes the new `authNotice` field.
+
+## Files
+
+| File | What changed |
+|---|---|
+| `config.json` | Empty homeserver list and featured communities, Persian `authNotice` added |
+| `public/font/vazirmatn/` | Self-hosted Vazirmatn woff2 (Regular, Medium, Bold) + OFL license |
+| `public/font/Vazirmatn-{Regular,Medium}.woff2` | Auth-screen copies of Vazirmatn used before the main bundle loads |
+| `src/index.css` | Vazirmatn `@font-face` scoped to Arabic/Persian unicode ranges, font stack updated |
+| `src/app/hooks/useClientConfig.ts` | Exposes the `authNotice` config value |
+| `src/app/pages/auth/*` | Persian translation of all auth screens, simplified `ServerPicker`, debounce removed, `authNotice` rendered, `auth-font.css` added |
+| `src/app/components/message/layout/Base.tsx` + `layout.css.ts` | RTL-aware message header layout |
+| `src/app/components/room-card/style.css.ts` | `unicode-bidi` for room card text |
+| `src/app/components/room-intro/RoomIntro.tsx` | RTL-aware room intro layout |
+| `src/app/components/room-topic-viewer/style.css.ts` | `unicode-bidi` for room topics |
+| `src/app/plugins/react-custom-html-parser.tsx` | Detects RTL paragraphs and sets `dir="rtl"` on rendered HTML |
+| `src/app/styles/CustomHtml.css.ts` | RTL-aware blockquote and list marker positioning |
 
 ## Local development
-> [!TIP]
-> We recommend using a version manager as versions change very quickly. You will likely need to switch between multiple Node.js versions based on the needs of different projects you're working on. [NVM on windows](https://github.com/coreybutler/nvm-windows#installation--upgrades) on Windows and [nvm](https://github.com/nvm-sh/nvm) on Linux/macOS are pretty good choices. Recommended nodejs version is Krypton LTS (v24.13.1).
 
-Execute the following commands to start a development server:
+This section mirrors upstream. We recommend a Node version manager (nvm on Linux/macOS, nvm-windows on Windows). The currently recommended Node version is the same as upstream — Krypton LTS (v24.13.1).
+
 ```sh
-npm ci # Installs all dependencies
-npm start # Serve a development version
+npm ci      # Install dependencies
+npm start   # Start the development server
+npm run build  # Build into dist/
 ```
 
-To build the app:
-```sh
-npm run build # Compiles the app into the dist/ directory
-```
+## Deployment
 
-### Running with Docker
-This repository includes a Dockerfile, which builds the application from source and serves it with Nginx on port 80. To
-use this locally, you can build the container like so:
-```
-docker build -t cinny:latest .
-```
+The official `app.cinny.ir` instance runs the standard Cinny Docker image built from this fork on Iranian infrastructure. There is nothing fork-specific about the deployment beyond the build inputs — see the [upstream README](https://github.com/cinnyapp/cinny#self-hosting) for self-hosting, redirect configuration and Docker instructions.
 
-You can then run the container you've built with a command similar to this:
-```
-docker run -p 8080:80 cinny:latest
-```
+## Known follow-ups
 
-This will forward your `localhost` port 8080 to the container's port 80. You can visit the app in your browser by navigating to `http://localhost:8080`.
+- Two slightly redundant Vazirmatn copies live in `public/font/`: the auth-only `Vazirmatn-{Regular,Medium}.woff2` (used by `auth-font.css` as the `VazirmatnAuth` family) and the global `vazirmatn/Vazirmatn-{Regular,Medium,Bold}.woff2` (used by `src/index.css` as the `Vazirmatn` family). To clean this up, either:
+  - point `src/app/pages/auth/auth-font.css` at the `public/font/vazirmatn/` paths and delete the auth-only copies; or
+  - drop `auth-font.css` / `VazirmatnAuth` entirely and let the global Arabic-range fallback handle Persian glyphs on the auth screen too (Latin would render in Inter, which is fine).
+
+## Credits
+
+- Original Cinny client by [Ajay Bura (ajbura)](https://github.com/ajbura) and the [Cinny contributors](https://github.com/cinnyapp/cinny/graphs/contributors) — [cinnyapp/cinny](https://github.com/cinnyapp/cinny)
+- Persian fork by [Pourya Erfanzadeh](https://github.com/erfnzdeh)
+- Font: [Vazirmatn](https://github.com/rastikerdar/vazirmatn) by Saber Rastikerdar (OFL-1.1)
