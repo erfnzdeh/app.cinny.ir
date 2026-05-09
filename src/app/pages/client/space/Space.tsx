@@ -451,31 +451,32 @@ export function Space() {
             />
           )}
           <NavCategory>
-            <NavItem variant="Background" radii="400" aria-selected={lobbySelected}>
+            <NavItem variant="Primary" radii="400" highlight aria-selected={lobbySelected}>
               <NavLink to={getSpaceLobbyPath(getCanonicalAliasOrRoomId(mx, space.roomId))}>
-                <NavItemContent>
-                  <Box as="span" grow="Yes" alignItems="Center" gap="200">
-                    <Avatar size="200" radii="400">
-                      <Icon src={Icons.Flag} size="100" filled={lobbySelected} />
+                <NavItemContent style={{ paddingTop: 8, paddingBottom: 8 }}>
+                  <Box as="span" grow="Yes" alignItems="Center" gap="300">
+                    <Avatar size="300" radii="400">
+                      <Icon src={Icons.Flag} size="200" filled />
                     </Avatar>
                     <Box as="span" grow="Yes">
-                      <Text as="span" size="Inherit" truncate>
-                        Lobby
+                      <Text as="span" size="H6" truncate>
+                        All Rooms
                       </Text>
                     </Box>
+                    <Icon src={Icons.ChevronRight} size="200" />
                   </Box>
                 </NavItemContent>
               </NavLink>
             </NavItem>
             <NavItem variant="Background" radii="400" aria-selected={searchSelected}>
               <NavLink to={getSpaceSearchPath(getCanonicalAliasOrRoomId(mx, space.roomId))}>
-                <NavItemContent>
-                  <Box as="span" grow="Yes" alignItems="Center" gap="200">
-                    <Avatar size="200" radii="400">
-                      <Icon src={Icons.Search} size="100" filled={searchSelected} />
+                <NavItemContent style={{ paddingTop: 8, paddingBottom: 8 }}>
+                  <Box as="span" grow="Yes" alignItems="Center" gap="300">
+                    <Avatar size="300" radii="400">
+                      <Icon src={Icons.Search} size="200" filled={searchSelected} />
                     </Avatar>
                     <Box as="span" grow="Yes">
-                      <Text as="span" size="Inherit" truncate>
+                      <Text as="span" size="H6" truncate>
                         Message Search
                       </Text>
                     </Box>
