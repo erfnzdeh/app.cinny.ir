@@ -1,5 +1,7 @@
 # app.cinny.ir
 
+![license](https://img.shields.io/github/license/erfnzdeh/app.cinny.ir) ![fork of](https://img.shields.io/badge/fork_of-Cinny-blueviolet) ![language](https://img.shields.io/badge/language-TypeScript-3178C6?logo=typescript&logoColor=white) ![focus](https://img.shields.io/badge/focus-resilience_+_فارسی-green)
+
 A resilience-focused Persian fork of the [Cinny](https://cinny.in) Matrix client, forked from [cinnyapp/cinny](https://github.com/cinnyapp/cinny).
 
 Deployed in Iran at [app.cinny.ir](https://app.cinny.ir) so that Iranian users can sign in to a Matrix homeserver and chat even when international internet connectivity is severed. The companion landing page at [cinny.ir](https://cinny.ir) lives in the parent repository and helps non-technical users discover this client.
